@@ -9,7 +9,6 @@ import {
     Stack,
     Text,
 } from '@chakra-ui/react'
-import { keyframes } from '@emotion/react'
 import { LuPlus, LuShieldCheck } from 'react-icons/lu'
 import EmployeeFormDialog from '@/components/dialogs/EmployeeFormDialog'
 import EmployeeTable from '@/components/Employees/EmployeeTable'
@@ -17,17 +16,8 @@ import { useEmployees } from '@/hooks/useEmployees'
 import type { Employee, EmployeeFormValues } from '@/types/employee'
 import { getAuthSession } from '@/utils/supabaseRest'
 
-const emeraldGlow = keyframes`
-  0%, 100% {
-    box-shadow: 0 8px 24px -8px rgba(22, 163, 74, 0.16), 0 0 0 1px rgba(34, 197, 94, 0.35);
-  }
-  50% {
-    box-shadow: 0 12px 30px -6px rgba(22, 163, 74, 0.30), 0 0 0 1.5px rgba(22, 163, 74, 0.70);
-  }
-`
-
 const encryptPhone = (plainPhone: string): string => {
-    const key = import.meta.env.VITE_ENCRYPTION_KEY || 'staff-vault-secret-key-2026'
+    const key = import.meta.env.VITE_ENCRYPTION_KEY || 'pulsevault-ims-secret-key-2026'
     const bytes = new TextEncoder().encode(plainPhone.trim())
     const keyBytes = new TextEncoder().encode(key)
     const cipher = Array.from(bytes, (b, i) => b ^ keyBytes[i % keyBytes.length])
@@ -47,16 +37,18 @@ async function resolveIsAdmin(): Promise<boolean> {
     if (!email) return true
 
     const baseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, '')
-    const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
-    if (!baseUrl || !anonKey) return false
+    const apiKey =
+        (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ??
+        (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)
+    if (!baseUrl || !apiKey) return false
 
     try {
-        const token = session?.access_token || anonKey
+        const token = session?.access_token || apiKey
         const res = await fetch(
             `${baseUrl}/rest/v1/ems-users?email=eq.${encodeURIComponent(email)}&select=is_admin`,
             {
                 headers: {
-                    apikey: anonKey,
+                    apikey: apiKey,
                     Authorization: `Bearer ${token}`,
                 },
             }
@@ -122,71 +114,84 @@ export default function Employees() {
     }
 
     return (
-        <Stack w='100%' gap='1.25rem'>
-            <Flex
-                direction={{ base: 'column', sm: 'row' }}
-                justify='space-between'
-                align={{ base: 'flex-start', sm: 'center' }}
-                gap='0.75rem'
-                bg='white'
-                p={{ base: 4, md: 5 }}
-                borderRadius='xl'
-                animation={`${emeraldGlow} 4s ease-in-out infinite`}
-            >
-                <Stack gap={1}>
-                    <HStack gap={2}>
-                        <Heading fontSize={{ base: '1.25rem', md: '1.5rem' }} fontWeight='700' color='gray.900'>
-                            Employees
-                        </Heading>
-                        <Badge colorPalette='green' variant='subtle' borderRadius='full' px={2.5}>
-                            {employees.length} {employees.length === 1 ? 'record' : 'records'}
-                        </Badge>
-                    </HStack>
-                    <HStack gap={1.5} color='green.700' fontSize='0.8rem'>
-                        <LuShieldCheck />
-                        <Text>
-                            {isAdmin
-                                ? 'Admin access active: create, edit, and delete enabled with phone encryption.'
-                                : 'Read-only access active: contact an administrator to modify records.'}
-                        </Text>
-                    </HStack>
-                </Stack>
+        <Box minH='calc(100dvh - 3.75rem)' bg='#020617' px={{ base: 4, md: 6 }} py={{ base: 5, md: 7 }}>
+            <Stack maxW='1280px' mx='auto' gap='1.25rem'>
+                <Flex
+                    direction={{ base: 'column', sm: 'row' }}
+                    justify='space-between'
+                    align={{ base: 'flex-start', sm: 'center' }}
+                    gap='0.75rem'
+                    bg='linear-gradient(135deg, #0F172A 0%, #172554 100%)'
+                    border='1px solid'
+                    borderColor='#1E3A8A'
+                    p={{ base: 4, md: 5 }}
+                    borderRadius='xl'
+                >
+                    <Stack gap={1}>
+                        <HStack gap={2} flexWrap='wrap'>
+                            <Heading fontSize={{ base: '1.25rem', md: '1.5rem' }} fontWeight='800' color='#F8FAFC'>
+                                Employees
+                            </Heading>
+                            <Badge
+                                bg='rgba(37, 99, 235, 0.22)'
+                                color='#93C5FD'
+                                border='1px solid'
+                                borderColor='rgba(59, 130, 246, 0.45)'
+                                borderRadius='full'
+                                px={2.5}
+                            >
+                                {employees.length} {employees.length === 1 ? 'record' : 'records'}
+                            </Badge>
+                        </HStack>
+                        <HStack gap={1.5} color='#93C5FD' fontSize='0.8rem'>
+                            <LuShieldCheck />
+                            <Text>
+                                {isAdmin
+                                    ? 'Admin access active: create, edit, and delete enabled with phone encryption.'
+                                    : 'Read-only access active: contact an administrator to modify records.'}
+                            </Text>
+                        </HStack>
+                    </Stack>
 
-                {isAdmin && (
-                    <Button
-                        size={{ base: 'xs', md: 'sm' }}
-                        bg='green.600'
-                        color='white'
-                        _hover={{ bg: 'green.700' }}
-                        onClick={handleAddClick}
-                    >
-                        <LuPlus /> Add Employee
-                    </Button>
+                    {isAdmin && (
+                        <Button
+                            size={{ base: 'xs', md: 'sm' }}
+                            bg='#2563EB'
+                            color='white'
+                            _hover={{ bg: '#1D4ED8' }}
+                            onClick={handleAddClick}
+                        >
+                            <LuPlus /> Add Employee
+                        </Button>
+                    )}
+                </Flex>
+
+                <Box
+                    bg='#0F172A'
+                    border='1px solid'
+                    borderColor='#1E293B'
+                    borderTop='3px solid'
+                    borderTopColor='#3B82F6'
+                    p={{ base: 3, md: 5 }}
+                    borderRadius='xl'
+                >
+                    <EmployeeTable
+                        employees={employees}
+                        onEdit={handleEditClick}
+                        onDelete={handleDeleteClick}
+                    />
+                </Box>
+
+                {dialogOpen && (
+                    <EmployeeFormDialog
+                        key={selected?.id ?? 'new'}
+                        open={dialogOpen}
+                        employee={selected}
+                        onClose={() => setDialogOpen(false)}
+                        onSubmit={handleSubmit}
+                    />
                 )}
-            </Flex>
-
-            <Box
-                bg='white'
-                p={{ base: 3, md: 5 }}
-                borderRadius='xl'
-                animation={`${emeraldGlow} 4.5s ease-in-out infinite`}
-            >
-                <EmployeeTable
-                    employees={employees}
-                    onEdit={handleEditClick}
-                    onDelete={handleDeleteClick}
-                />
-            </Box>
-
-            {dialogOpen && (
-                <EmployeeFormDialog
-                    key={selected?.id ?? 'new'}
-                    open={dialogOpen}
-                    employee={selected}
-                    onClose={() => setDialogOpen(false)}
-                    onSubmit={handleSubmit}
-                />
-            )}
-        </Stack>
+            </Stack>
+        </Box>
     )
 }

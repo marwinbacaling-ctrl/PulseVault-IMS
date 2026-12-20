@@ -23,10 +23,10 @@ export default function Header() {
             as='header'
             w='100%'
             h='3.75rem'
-            bg='white'
+            bg='#0F172A'
             borderBottom='1px solid'
-            borderColor='green.100'
-            boxShadow='0 4px 20px -4px rgba(22, 163, 74, 0.12)'
+            borderColor='#1E293B'
+            boxShadow='0 4px 20px -4px rgba(2, 6, 23, 0.45)'
             position='sticky'
             top='0'
             zIndex='20'
@@ -41,24 +41,26 @@ export default function Header() {
                             align='center'
                             justify='center'
                             borderRadius='lg'
-                            bg='green.600'
+                            bg='#2563EB'
                             color='white'
-                            boxShadow='0 0 12px rgba(22, 163, 74, 0.35)'
+                            boxShadow='0 0 14px rgba(37, 99, 235, 0.45)'
                         >
                             <BiShieldQuarter size={18} />
                         </Flex>
-                        <Text fontWeight='700' fontSize='0.95rem' color='slate.900' letterSpacing='-0.01em'>
-                            Staff Vault
+                        <Text fontWeight='800' fontSize='0.95rem' color='#F8FAFC' letterSpacing='-0.01em'>
+                            PulseVault
                         </Text>
                         <Badge
                             display={{ base: 'none', sm: 'inline-flex' }}
-                            colorPalette='green'
-                            variant='subtle'
+                            bg='#1E293B'
+                            color='#93C5FD'
+                            border='1px solid'
+                            borderColor='#334155'
                             size='xs'
                             borderRadius='full'
                             px={2}
                         >
-                            EMS
+                            IMS
                         </Badge>
                     </HStack>
 
@@ -73,7 +75,7 @@ export default function Header() {
                                     h='100%'
                                     px={2}
                                     borderRadius='0'
-                                    color={isActive ? 'green.700' : 'gray.600'}
+                                    color={isActive ? '#60A5FA' : '#94A3B8'}
                                     fontWeight={isActive ? '700' : '500'}
                                     onClick={() => navigate(item.path)}
                                     position='relative'
@@ -84,13 +86,13 @@ export default function Header() {
                                         bottom: 0,
                                         w: '100%',
                                         h: '2.5px',
-                                        bg: 'green.600',
+                                        bg: '#3B82F6',
                                         transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
                                         transformOrigin: 'left',
                                         transition: 'transform 0.2s ease-in-out',
                                     }}
                                     _hover={{
-                                        color: 'green.700',
+                                        color: '#F8FAFC',
                                         _after: { transform: 'scaleX(1)' },
                                     }}
                                 >
@@ -104,10 +106,10 @@ export default function Header() {
                 <Button
                     size='sm'
                     variant='outline'
-                    borderColor='red.200'
-                    color='red.600'
-                    bg='red.50'
-                    _hover={{ bg: 'red.100', borderColor: 'red.300' }}
+                    borderColor='#334155'
+                    color='#FCA5A5'
+                    bg='rgba(2, 6, 23, 0.55)'
+                    _hover={{ bg: 'rgba(239, 68, 68, 0.16)', borderColor: '#F87171' }}
                     onClick={handleLogout}
                 >
                     Log out <BiLogOut />
