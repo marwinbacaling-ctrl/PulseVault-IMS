@@ -2,16 +2,22 @@
 
 An industrial console application built with **React**, **TypeScript**, **Vite**, **Chakra UI v3**, **React Router DOM**, and **Supabase**, featuring role-based access control (RBAC), field-level phone encryption, Row Level Security (RLS), and client-side form validation.
 
-## Live Deployment & Test Credentials
+## Live Deployment
 
-- **Live URL:** https://staff-vault-system.onrender.com
-- **Admin Test Account:**
-  - **Email:** `bossryosuke@gmail.com`
-  - **Password:** `080910`
-- **Seeded Role Accounts (`public."ems-users"`):**
-  - Admin: `pulsevault.admin@gmail.com` (`is_admin: true`)
-  - Standard Staff: `pulsevault.emp@gmail.com` (`is_admin: false`)
-- **Risk Assessment Plan:** See [`RISK_ASSESSMENT.md`](./RISK_ASSESSMENT.md)
+- Service Type: Static Site (`PulseVault-IMS`)
+- Service ID: `srv-dcjsbslbedkc738nmr7g`
+- Repository: `marwinbacaling-ctrl/PulseVault-IMS` (`main` @ `5ea5079`, Live)
+- Live URL: https://pulsevault-ims.onrender.com
+- Risk Assessment Plan: See [`RISK_ASSESSMENT.md`](./RISK_ASSESSMENT.md)
+
+## System Accounts
+
+- **Admin**
+  - Email: `pulsevault.admin@gmail.com`
+  - Password: `PulseVault123!`
+- **Standard Staff**
+  - Email: `pulsevault.emp@gmail.com`
+  - Password: `Employee123!`[cite: 10]
 
 ## Key Features
 
